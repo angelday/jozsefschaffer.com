@@ -1,0 +1,29 @@
+# József Schaffer
+
+> Product designer based in Malmö, Sweden. Currently at Inter IKEA; previously an early designer at Mapillary. Also known as Józsi or Yoshi, and angelday on GitHub and in the demoscene.
+
+I’ve been designing and building software professionally for 15+ years. I’m drawn to products where the hard part is technical: 3D, maps, and data-heavy tools. I work close to engineering, prototype in code, and stay with a project until it ships.
+
+Originally from Hungary, now living in southern Sweden. Outside work: Nintendo games, retro platformers, pixel art, and assorted tech nerdery. This is my personal site, with design work, side projects, and writing.
+
+## About and work
+- [About me](https://jozsefschaffer.com/about/): Background, interests, and how I built this website.
+- [Work](https://jozsefschaffer.com/work/): Professional experience at Inter IKEA and Mapillary.
+- [Projects and blog](https://jozsefschaffer.com/projects/): All side projects, apps, guides, and posts.
+
+## Projects and guides
+- [You On My Mind (Yomm)](https://jozsefschaffer.com/you-on-my-mind/): A failed 2014 startup, a long pause, and finally shipping a tiny “thinking of you” iPhone app on my own.
+- [C64 Graphics Explorer](https://jozsefschaffer.com/c64-graphics-explorer/): Authentic CRT simulation and pixel inspection tool for enjoying artwork made for the Commodore 64.
+- [Video Downloads from Terminal: ydl](https://jozsefschaffer.com/ydl/): A quick, Mac-friendly command-line video downloader powered by yt-dlp.
+- [Old-school Apps on a Modern Mac](https://jozsefschaffer.com/windows-on-mac/): An easy setup for running more obscure Windows apps on a modern Mac.
+
+## Writing
+- [Designing Local Infra in Code](https://jozsefschaffer.com/developing-local-infra-the-design-process/) (2026-05-31): This project reminded me that the last 20% of software work is where most of the design happens.
+- [Building a Tiny Infra Dashboard for My Ghost Setup](https://jozsefschaffer.com/building-designing-infra/) (2026-05-30): A small dashboard for taming updates and self-hosted Ghost upkeep.
+- [Adding a CMS to This Website](https://jozsefschaffer.com/adding-a-cms-to-this-website/) (2026-04-06): I moved away from Framer and rebuilt this site with Ghost, Astro, and GitHub Pages.
+- [Rod-Land: Rebuilding the Title Screen for the C64](https://jozsefschaffer.com/rod-land/) (2026-03-16): How I converted the Amiga 500 title screen to the Commodore 64.
+- [Restoring LEGO Castle 375](https://jozsefschaffer.com/restoring-lego-castle-375/) (2025-08-28): Restoring my childhood set decades later and finally making the yellow castle whole.
+
+## Elsewhere
+- [LinkedIn](https://www.linkedin.com/in/jozsefschaffer/): Professional profile.
+- [GitHub](https://github.com/angelday): Code and personal projects.

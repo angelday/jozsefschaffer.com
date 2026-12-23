@@ -1,0 +1,759 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+
+    <script>
+        /*------------------------------------------------------------------------------
+        Copyright (c) 2011 Antoine Santo Aka NoNameNo
+        
+        This File is part of the CODEF project.
+        
+        More info : http://codef.santo.fr
+        Demo gallery http://www.wab.com
+        
+        Permission is hereby granted, free of charge, to any person obtaining a copy
+        of this software and associated documentation files (the "Software"), to deal
+        in the Software without restriction, including without limitation the rights
+        to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+        copies of the Software, and to permit persons to whom the Software is
+        furnished to do so, subject to the following conditions:
+        
+        The above copyright notice and this permission notice shall be included in
+        all copies or substantial portions of the Software.
+        
+        THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+        IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+        FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+        AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+        LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+        OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+        THE SOFTWARE.
+        ------------------------------------------------------------------------------*/
+    </script>
+
+
+
+    <script src="codef_core.js"></script>
+    <script src="codef_3d.js"></script>
+    <script src="codef_tween.js"></script>
+    <script src="codef_mouse.js"></script>
+    <script src="codef_decrunch.js"></script>
+    <script src="pt.js"></script>
+
+    <script>
+
+        // images
+        const biga              = new image('abs-a.png');
+        const countdown         = new image('abs-countdown.png');
+        const numbers           = new image('abs-numbers.png');
+        const logo              = new image('abs-logo.png');
+        const sledge            = new image('abs-sledge.png');
+        const font              = new image('abs-font.png');
+        const pointex           = new image('abs-!.png');
+
+        // music and sound
+        const module            = new Protracker();
+        const disk              = new Audio();
+
+        // music setup
+        module.load("ABSOLUTE-Sledgehammer11Intro.mod");
+        module.setautostart(false);
+        module.repeat = true;
+        module.separation = false;
+
+        // sound effect setup
+        disk.src = ("disk.wav");
+        disk.autobuffer = true;
+        disk.loop = false;
+
+        // if asset is loaded, increment currLoaded
+        biga.img.onload                 = () => { currLoaded++; }
+        countdown.img.onload            = () => { currLoaded++; }
+        numbers.img.onload              = () => { currLoaded++; }
+        logo.img.onload                 = () => { currLoaded++; }
+        sledge.img.onload               = () => { currLoaded++; }
+        font.img.onload                 = () => { currLoaded++; }
+        pointex.img.onload              = () => { currLoaded++; }
+        module.onReady                  = () => { currLoaded++; } 
+        disk.oncanplaythrough           = () => { currLoaded++; } 
+
+
+        let currLoaded = 0; // will be hoisted to the top of the scope
+
+            function init() {
+
+                if (currLoaded == 9) {
+                        disk.play();
+                        module.play(); // start audio context
+                        module.pause(); // pause immediately so browser doesn't block audio later
+                        
+                        decrunch();
+                    }
+                else requestAnimFrame(init);
+            }
+
+
+
+
+
+
+        var modsample = new Array();
+
+
+
+       
+                decruncher = new AmigaDecrunch(2, 2, 30, 400);
+ 
+		
+
+
+                var rasterY = 3;
+                var sinparam = 0;
+
+                // rasterlines removed
+                // var rasterlines = new image("rasterlines.png");
+        
+                function decrunch() {
+                    rastercanvas = new canvas(800, 600, "main");
+                    rastercanvas.contex.imageSmoothingEnabled = false;
+
+                    if (decruncher.finished == 1) {
+                        disk.pause();
+                        module.play();
+                        run_demo();
+                    } else {
+                        decruncher.doDecrunch(rastercanvas);
+        
+                        if (decruncher.DecrunchVBLs >= decruncher.DecrunchMaxVBL / 2) {
+                            decruncher.DType = 1;
+        
+                            if (decruncher.DecrunchVBLs >= decruncher.DecrunchMaxVBL - 20)
+                                decruncher.DType = 2;
+        
+                        }
+        
+                        // lame crt effect not needed
+                        // rasterlines.draw(rastercanvas, 0, -5 - rasterY, 0.3, 0, 1, 1.5);
+
+
+                        rasterY = Math.sin(15 * sinparam) * 5;
+        
+                        sinparam += 0.04;
+                        requestAnimFrame(decrunch);
+                    }
+                }
+
+
+        var mycanvas, colorCanvas, my3d;
+        var loadObj1;
+        var mycanvastxt = [];
+        var mycanvastxt2 = [];
+        function run_demo() {
+            mycanvas = new canvas(720, 568, "main");
+            mycanvas3d = new canvas(360, 284);
+            mycanvas2 = new canvas(720, 568);
+            mycanvaslogo = new canvas(720, 568);
+            mycanvaslogo.fill('#440066');
+            logo.draw(mycanvaslogo, 0, 0);
+            mycanvasnumber = new canvas(320, 320);
+            colorCanvas = new canvas(720, 568);
+            countdown.initTile(320, 320);
+            numbers.initTile(320, 320);
+            sledge.initTile(634, 334);
+            font.initTile(16, 16, 32);
+
+            mycanvas.contex.imageSmoothingEnabled = false;
+            mycanvas.contex.mozImageSmoothingEnabled = false;
+            mycanvas.contex.oImageSmoothingEnabled = false;
+
+            my3d = new codef3D(mycanvas3d, 600, 60, 1, 2600);
+            var loader = new THREE.JSONLoader(true);
+            loader.load("abs-presents.js", function (geometry) {
+                presents = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color: 0xaaaacc, overdraw: .5, doublesided: true, blending: 0 }));
+                presents.doubleSided = true;
+                my3d.scene.add(presents);
+                loadObj1 = 1;
+            });
+
+            for (var u = 0; u < nbh; u++) {
+                for (var v = 0; v < nbw; v++) {
+                    squares.push(new createSquare(u * squarespace, v * squarespace));
+                }
+            }
+
+            for (u = 0; u < mypage.length; u++) {
+                mycanvastxt[u] = new canvas(720, txth);
+                mycanvastxt2[u] = new canvas(720, txth);
+                write_text(mycanvastxt[u], 0, 0, mypage[u], font);
+                mycanvastxt[u].draw(mycanvastxt2[u], 0, txth, 1, 0, 1, -1);
+                changeTextcolor(mycanvastxt2[u], '#ccaaee');
+            }
+
+            MyMouseTracker = new MouseTracker();
+            MyMouseTracker.addMouseTrack(mycanvas, false);
+
+            part1();
+        }
+
+        var fade = { alpha: 0 };
+        var bigAlpha = 0;
+        function part1() {
+            mycanvas.fill('#000000');
+
+
+            if (bigAlpha > 0) { bigAlpha -= 1 / 16 }
+            biga.draw(mycanvas, 0, 0, bigAlpha);
+            if (modsample[0] == 8 && bigAlpha != 1 && module.row == 12) { bigAlpha = 1; }
+            if (modsample[0] == 8 && bigAlpha != 1 && module.row == 14) { bigAlpha = 1; }
+            if (modsample[0] == 8 && bigAlpha != 1 && module.row == 28) { bigAlpha = 1; }
+            if (modsample[0] == 8 && bigAlpha != 1 && module.row == 30) { bigAlpha = 1; }
+
+            if (modsample[0] == 12) { part2() } else { requestAnimFrame(part1); }
+        }
+
+        function changeTextcolor(dest, color) {
+            colorCanvas.fill(color);
+            dest.contex.globalCompositeOperation = 'source-in';
+            colorCanvas.draw(dest);
+            dest.contex.globalCompositeOperation = 'source-over';
+        }
+
+
+        var cdn = 0;
+        var nc = 0;
+        var timer = 0;
+        var numberscolor = ['#5588cc', '#aa7733'];
+        var wnb = -1;
+        var p1 = 0; p2 = 0; p3 = 0; p4 = 0; p5 = 0; p6 = 0; p7 = 0; p8 = 0;
+        function part2() {
+            mycanvas.fill('#000000');
+            mycanvasnumber.clear();
+            countdown.drawTile(mycanvas, cdn, 200, 124);
+            cdn = (cdn + 1) % 20;
+
+            if (modsample[2] == 9 && module.row == 32 && p1 == 0) { p1 = 1; wnb++ }
+            if (modsample[2] == 9 && module.row == 36 && p2 == 0) { p2 = 1; wnb++ }
+            if (modsample[2] == 9 && module.row == 40 && p3 == 0) { p3 = 1; wnb++ }
+            if (modsample[2] == 9 && module.row == 44 && p4 == 0) { p4 = 1; wnb++ }
+            if (modsample[2] == 9 && module.row == 48 && p5 == 0) { p5 = 1; wnb++ }
+            if (modsample[2] == 9 && module.row == 52 && p6 == 0) { p6 = 1; wnb++ }
+            if (modsample[2] == 9 && module.row == 56 && p7 == 0) { p7 = 1; wnb++ }
+            if (modsample[2] == 9 && module.row == 60 && p8 == 0) { p8 = 1; wnb++ }
+
+
+            numbers.drawTile(mycanvasnumber, wnb);
+            if (p8 == 0) {
+                changeTextcolor(mycanvasnumber, numberscolor[nc]);
+            } else {
+                changeTextcolor(mycanvasnumber, '#ff4444');
+            }
+            if (timer == 0) { nc++ }
+            if (nc > 1) { nc = 0 }
+            timer = (timer + 1) % 3;
+            mycanvasnumber.draw(mycanvas, 200, 124);
+            if (module.position == 1) { part3init() } else { requestAnimFrame(part2); }
+        }
+
+
+        function part3init() {
+            TweenMax.to(logopos, 0.8, { y: 200, ease: Bounce.easeOut });
+            part3();
+        }
+
+        logopos = { y: -200 };
+        function part3() {
+            mycanvas.fill('#440066');
+            logo.draw(mycanvas, 0, logopos.y);
+
+            if (modsample[0] == 12 && module.row == 32) { part4() } else { requestAnimFrame(part3); }
+            //requestAnimFrame( part3 );
+        }
+        var tp = 0;
+        function part4() {
+            mycanvas.fill('#444477');
+            mycanvas3d.clear();
+            if (loadObj1 == 1) {
+                presents.rotation.x -= .03;
+                presents.rotation.z += .04;
+                presents.position.z = Math.sin(tp) * 300;
+                presents.position.y = Math.sin(tp * .5) * 200;
+                my3d.draw();
+                mycanvas3d.draw(mycanvas, 0, 0, 1, 0, 2, 2);
+                tp += 0.08;
+            }
+            if (module.position == 2) { part5() } else { requestAnimFrame(part4); }
+        }
+
+        var sh = 0;
+        var shc = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+        var tu = 0;
+        var sh1 = 0; sh2 = 0;
+        function part5() {
+            mycanvas.fill('#112244');
+            mycanvas2.clear();
+            if (modsample[2] == 8 && module.row == 0 && shc[0] == 0) { shc[0] = 1; }
+            if (modsample[2] == 8 && module.row == 4 && shc[1] == 0) { shc[1] = 1; }
+            if (modsample[2] == 8 && module.row == 8 && shc[2] == 0) { shc[2] = 1; }
+            if (modsample[2] == 8 && module.row == 12 && shc[3] == 0) { shc[3] = 1; }
+            if (modsample[2] == 8 && module.row == 16 && shc[4] == 0) { shc[4] = 1; }
+            if (modsample[2] == 8 && module.row == 20 && shc[5] == 0) { shc[5] = 1; }
+            if (modsample[2] == 8 && module.row == 24 && shc[6] == 0) { shc[6] = 1; }
+            if (modsample[2] == 8 && module.row == 28 && shc[7] == 0) { shc[7] = 1; }
+            if (modsample[2] == 8 && module.row == 32 && shc[8] == 0) { shc[8] = 1; }
+            if (modsample[2] == 8 && module.row == 36 && shc[9] == 0) { shc[9] = 1; }
+            if (modsample[2] == 8 && module.row == 40 && shc[10] == 0) { shc[10] = 1; }
+            if (modsample[2] == 8 && module.row == 44 && shc[11] == 0) { shc[11] = 1; }
+            if (modsample[2] == 8 && module.row == 48 && shc[12] == 0) { shc[12] = 1; }
+            if (modsample[2] == 8 && module.row == 52 && shc[13] == 0) { shc[13] = 1; }
+            if (modsample[2] == 8 && module.row == 56 && sh1 == 0) { sh1 = 1; for (var a = 0; a < 14; a++) { shc[a] = 1 } }
+            if (modsample[2] == 8 && module.row == 60 && sh2 == 0) { sh2 = 1; for (var a = 0; a < 14; a++) { shc[a] = 1 } }
+
+            for (var u = 0; u < 14; u++) {
+                sledge.drawTile(mycanvas2, u, 0, 0, shc[u]);
+                if (shc[u] != 0) { shc[u] -= 1 / 32 }
+            }
+            mycanvas2.draw(mycanvas, 43 + Math.sin(tu) * 30, 117 + (Math.cos(tu) * Math.cos(tu * 0.5) * 110));
+            tu += 0.12;
+
+            if (module.position == 3) { part6() } else { requestAnimFrame(part5); }
+        }
+
+        var squares = [];
+
+        function createSquare(x, y) {
+            this.x = x;
+            this.y = y;
+            this.color = 0;
+            this.time = Math.round(Math.random() * 64);
+        }
+
+
+        var squarecolors = ['#FFFFFF', '#EEEEEE', '#DDDDDD', '#CCCCCC', '#BBBBBB', '#AAAAAA', '#999999', '#888888', '#777777', '#666666', '#555555', '#444444', '#333333', '#222222', '#111111', '#000000'];
+
+        var squaresize = 32;
+        var squarespace = 32;
+        var nbw = 18;
+        var nbh = 22;
+        var nbt = nbw + nbh;
+        var p = 0;
+        var timer2 = 0;
+        function part6() {
+            mycanvas.fill('#000000');
+
+            for (var sq = 0; sq < squares.length; sq++) {
+                var p = squares[sq];
+                mycanvas.quad(p.x, p.y, squaresize, squaresize, squarecolors[p.color]);
+                if (p.time != 0) p.time--;
+                if (p.time == 0 && p.color != 15) p.color++;
+            }
+            timer++;
+            if (timer < 80) { requestAnimFrame(part6); } else { part7(); }
+        }
+
+        function write_text(dest, x, y, tab_lignes, font) {
+            var lignes = tab_lignes.split("@");
+            for (var i = 0, e; e = lignes[i]; i++) {
+
+                var realsize = 0;
+                for (var j = 0; j < e.length; j++) {
+                    var cara = e.charCodeAt(j) - 32;
+                    font.drawTile(dest, cara, realsize, y + i * 18, 1);
+                    realsize += 16;
+                }
+            }
+        }
+
+        var mypage = [];
+        mypage[0] =
+            " @" +
+            " @" +
+            "[\\[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[@" +
+            " @" +
+            "                FINALLY@" +
+            "      AFTER 3 MONTHS OF HARD WORK@" +
+            "               ABSOLUTE!@" +
+            "          IS PROUD TO PRESENT:@" +
+            " @" +
+            "             SLEDGE HAMMER@" +
+            "               ISSUE 11E@" +
+            " @" +
+            "       (+1 NEA.T.INY ADT INNTRO)@" +
+            " @" +
+            "          - KLIKK YUR MICE! -@" +
+            " @" +
+            "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[\\[@";
+
+        mypage[1] =
+            " @" +
+            "       YES, WE ARE FINALLY BACK.@" +
+            " AFTER THE RELEASE OF ISSUE #10E WITH@" +
+            " MANY IMPROVEMENTS AND HOPEFULLY WITH@" +
+            "         MUCH BETTER CONTENT@" +
+            " @" +
+            " THE CREDITS OF THIS LITTLE INTRO ARE:@" +
+            " @" +
+            " @" +
+            "       CODE+GFX: ADT/ABSOLUTE!@" +
+            " @" +
+            "           LOGO: FACET/LEMON.@" +
+            " @" +
+            "          MUSIC: NOICE/POLARIS@" +
+            "             (DRUMLINE BY ADT)@" +
+            " @" +
+            "     THANKS TO FACET AND NOICE FOR@" +
+            "          THEIR QUALITY WORK!@";
+
+        mypage[2] =
+            " @" +
+            "NOW  WE  (FESTER AND BEN)  WOULD LIKE TO@" +
+            "GREET  SOME  DUDES,  ESPECIALLY  ALL THE@" +
+            "MEMBERS OF ABSOLUTE!  AND ALL WHO HELPED@" +
+            "             US IN OUR WORK.@" +
+            " @" +
+            "  AND AT LAST WE'D LIKE TO GIVE YOU A@" +
+            "     LITTLE PREVIEW FOR THIS ISSUE:@" +
+            " @" +
+            "- WHAT'S UP IN MOVEMENT? STORM TELLS YOU@" +
+            "  ALL THE FACTS.@" +
+            "- WHAT HAPPENED TO ANARCHY? THE FUTURE@" +
+            "  OF THE GROUP AND ITS MEMBERS.@" +
+            "- WHAT'S THE PUBLIC OPINION ABOUT PACKS@" +
+            "  AND USING OWN LANGUAGE IN A DEMO?@" +
+            "- THE WAY OF FUTURE IS PRODUCING@" +
+            "  FILE-TRACKMOS?@" +
+            "- WHICH BEERS SHOULD YOU DRINK?@" +
+            "- INTERESTING INTERVIEWS WITH@" +
+            "  INTERESTING PERSONS.@";
+
+        mypage[3] =
+            " @" +
+            " @" +
+            "[\\[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[@" +
+            " @" +
+            "AND  BESIDES THESE TOPICS YOU CAN FIND A@" +
+            "A  COOPERATION  PART  WITH ABNORMALIA, A@" +
+            "MUSIC CORNER WITH MANY CHIP-TUNES, FUNNY@" +
+            "GRAPHICS AND CLIPARTS ONLY ON ONE DISK!!@" +
+            " @" +
+            "NOW ENJOY THE MUSIC (GREETING COMING UP)@" +
+            "     OR CLICK RIGHT BUTTON TO ENTER@" +
+            "        SLEDGE HAMMER!@" +
+            " @" +
+            " @" +
+            "BYE AND ALL THE BEST!@" +
+            "                THE SH-TEAM@" +
+            " @" +
+            "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[\\[@";
+
+        mypage[4] =
+            "NEXUS 6                     23C@" +
+            "YOYO             5TH GENERATION@" +
+            "SKYLINE, KYLE             ABYSS@" +
+            "XENTEC              ADDICTS@" +
+            "REDMAN                ADEPT@" +
+            "MYSTRA, RADAR             ADICT@" +
+            "FUNKY            AGNOSTIC FRONT@" +
+            "HEAD, MOP, CYBERSONIK,@" +
+            "CONTROL, STYLE         ALCATRAZ@" +
+            "PSYCHO DEMON, ICE, WONDER   ALPHA FLIGHT@" +
+            "PLASMA, HIGHLANDER,@" +
+            "ZORGLUB, PLACIDE         ANALOG@" +
+            "TRIX, CONQUEST,@" +
+            "JUDGE DROKK, TITAN      ANARCHY@" +
+            "HEAD-X, MCS, WILLIAM          ANDROMEDA@" +
+            "PEARL              ANGELICA@" +
+            "RIPPER               ATOMIC@" +
+            "CRESHER                   AWAKE@" +
+            "WOLFMAN, SPLIT          BALANCE@" +
+            "CAPTAIN                   BARKS@";
+
+        mypage[5] =
+            "TUNER                 BREAKDOWN@" +
+            "BLOODY                BRONX@" +
+            "XIII                 CAEDES@" +
+            "TORNADO, EQUALIZER       CHROME@" +
+            "MIKE-D              COMPLEX@" +
+            "FLEX, FERI, TIBI, TESI      CONCORD@" +
+            "SHINY, VEHREX            CORPSE@" +
+            "BLANKMANGE           COSINE@" +
+            "PAINMASTER, CLAIRVOYANT        CRIME DEVILS@" +
+            "CROWN             CRYPTOBURNERS@" +
+            "ANTEX                CURACY@" +
+            "VAMPIRE                     DAI@" +
+            "MICROLITE            DAMAGE@" +
+            "ALLAH, EAD           DARKDEVILS@" +
+            "CASKET             DEADLINE@" +
+            "DADDY FREDDY              DELICIOUS@" +
+            "DAZE, ULTIMAX,@" +
+            "REBEL MC, SKYFOX         DESIRE@" +
+            "SHADE, KREATOR           DEVILS@" +
+            "KEVIN, VODKA, REVERSE       DIGITAL@";
+
+        mypage[6] =
+            "ANTONY, RHAH,@" +
+            "MOBY, FREDDOX          DREAMDEALERS@" +
+            "LEEBOLD, DESTO            DUAL CREW@" +
+            "3DK, STAR           ELYSION@" +
+            "DEXY                      ENEMY@" +
+            "ZINKFLOID            ENERGY@" +
+            "RUFFERTO, ELRIC, CHROMAG    ESSENCE@" +
+            "DARKY, SIMPSON          EQUINOX@" +
+            "WOTW                  EUROFRONT@" +
+            "WOLF                   F4CG@" +
+            "TYRANT              FACULTY@" +
+            "HOLLYWOOD             FREESTYLE@" +
+            "CESIUM                FROGS@" +
+            "MESSY, INTRUDER            GENOCIDE@" +
+            "DALMET, BUTCHER               GRACE@" +
+            "TED BURNING            HEARTBRAKERS@" +
+            "STRANGER, BIG M               HEMOROIDS@" +
+            "TRIDENT                  HYPNOS@" +
+            "GEDEON             HYSTERIA@" +
+            "BAMBINO, E$G, FRANZ             IBB@";
+
+        mypage[7] =
+            "BOTCHER                 IMPULSE@" +
+            "GADGET               INFECT@" +
+            "EXHORDER, BAD KARMA         INTERACTIVE@" +
+            "CREEP, FELIX, CASH      INTENSE@" +
+            "SYRION               INTRYX@" +
+            "TRADER              INVESTATION@" +
+            "CHRIS                  IRIS@" +
+            "BART, RAPPER              ISCH CREW@" +
+            "SINISTER              IVORY@" +
+            "JEFF, GODFATHER              JETSET@" +
+            "HAWKEYE, MELLICA        KEFRENS@" +
+            "SUHU               LEADER PRODS@" +
+            "PRIDE, FACET, DAN, KR'33     LEMON.@" +
+            "VON BUBBLE           LIQUID@" +
+            "DARK                    LSD@" +
+            "TAL, JAZZYD, NIGHTHAWK, MUD     MAJIC 12@" +
+            "MR.MIXX, SEEN          MELON DEZIGN@" +
+            "PROTON, SPEED              MEXX@" +
+            "SPUTNIK                  MIDWAY@" +
+            "JAKE                 MIRAGE@";
+
+        mypage[8] =
+            "STORM, MEE GOSH, META,@" +
+            "ZAKKA, ASTRO KRIS, SWORD   MOVEMENT@" +
+            "THRUST              NEMESIS@" +
+            "ODIN               NIKKI C.@" +
+            "BRUTAL                NOICE@" +
+            "MR.KEEL, CORONAL, BLUESILENCE      NOVA@" +
+            "COLORBIRD, DARK             NOXIOUS@" +
+            "TRASHER                   PANIC@" +
+            "RAZORBACK           PARALAX@" +
+            "STEARO, KILLRAVEN      PARADISE@" +
+            "SPEEDY, EASLEY         PARASITE@" +
+            "DESTO, DAMION            PLATIN@" +
+            "GEMENI             PLEASURE@" +
+            "KINGPIN, MOXY,@" +
+            "LORD HELMET, DARKWALKER             PMC@" +
+            "NOICE, ROD          POLARIS@" +
+            "FURIO               PROFECY@" +
+            "RAZE                QUARTEX@" +
+            "MAJIC MUSHROOM, JAZ          QUARTZ@" +
+            "MASE, GURGLE             RAMJAM@";
+
+        mypage[9] =
+            "XRM, DALE              RAGE@" +
+            "MYTH                REALITY@" +
+            "DEVIL, MAGNUM           REFLECT@" +
+            "JESTER, ZAPHOD, TRON,@" +
+            "DIDDLE, CHAOS, MR PET        SANITY@" +
+            "GAROU               SATURNE@" +
+            "EXECUTIONER, ZOB,@" +
+            "SALVATORE, PSCYCHO DEMON    SCOOPEX@" +
+            "SANE                SCORPIO@" +
+            "ZEPHYR, CORNY, MIKE         SHINING@" +
+            "GOSTRIDER, MICROCHIP          SHINING 8@" +
+            "STRANGER            SILICON LTD@" +
+            "BILLY THE KID           SKANDAL@" +
+            "MIGHTYMUZ          SKID ROW@" +
+            "MODEL, BUNDY, BIT, OXIDE      SONIC@" +
+            "NICK, MCM, YOGHURT       SPACEBALLS@" +
+            "MIKE                SPREADPOINT@" +
+            "PLAYBOY, ESTRUP,@" +
+            "QUACKBUSTER            STATIC BYTES@" +
+            "DALMAK, SHADOW, MAC, PROCYON    STELLAR@";
+
+        mypage[10] =
+            "CHUCK                SUBMISSION@" +
+            "DECCA               SUPPLEX@" +
+            "JOKER, TRONIX, THUNDER         TECH@" +
+            "RED KNIGHT, MAC, CAPT.BIFAT         TEK@" +
+            "RAVE                THE SILENTS@" +
+            "GENIE, SYCORA            THE STUDIO@" +
+            "GAD                  TRANCE@" +
+            "FLAME, CONE, TSM           TRSI@" +
+            "BROSS, SCAMPY               TSB@" +
+            "IREK P.                   UNION@" +
+            "MASSIVE                  VANISH@" +
+            "FILA                VICIOUS@" +
+            "DECLAN                VIXEN@" +
+            "CALVIN                VOICE@" +
+            "FATE, AMON RA              WAVE@" +
+            "THUNDER                    WFMH@" +
+            "FIENDO              WIZZCAT@" +
+            "M.I.C., GHETTO, ALMOON,@" +
+            "ZWENNY, SNUGGLES       WILDFIRE@" +
+            "ADDER, SLAM, LIGHTFORCE         X-TRADE@";
+
+        mypage[11] =
+            "PACE, FUNGUS               YELA@" +
+            "NEPTUN, FIGHTER, ANTIFAST,@" +
+            "LORD INCOGNITO, MAC STRICK   ZENITH@" +
+            "DEATH ANGEL                ZITE@" +
+            "CHARON, LAZY, DREAMY, TOPE  ZOOLOOK@" +
+            " @" +
+            " @" +
+            " @" +
+            " @" +
+            " @" +
+            " @" +
+            "GROUPLESS:@" +
+            " @" +
+            "MACNO,   NICK,  HALFAST,  KAMIKAZE  MAN,@" +
+            "EXTENDED   ARCHITECTURE,  ANDROID,  LCU,@" +
+            "CREATIVE  MINDS,  TOMI  MIKKONEN,  HOLY,@" +
+            "ADVENTURER,   GRIMMY,   WIZZ,   BOOSTER,@" +
+            "CRUSADER-X, EXTERMINATOR, MOTOWN, PANIC,@" +
+            "RISK,  BIZARRE,  MANATHAN  LEZ, CENOBIT,@" +
+            "RENEGADE@";
+
+        mypage[12] =
+            " @" +
+            " @" +
+            " @" +
+            " @" +
+            " @" +
+            " @" +
+            " @" +
+            "[\\[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[@" +
+            " @" +
+            "              OUT OF TEXT!@" +
+            " @" +
+            "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[\\[@" +
+            " @" +
+            " @" +
+            " @" +
+            " @" +
+            " @" +
+            " @" +
+            " @" +
+            " @";
+
+        var txth = 400;
+        var pagetimer = 0;
+        var endpage = 0;
+        var wpage = 0;
+        var py = 0;
+        var clogoy = 576;
+        var txtposx = 40;
+        var txtposy = 190;
+        var clik = 0;
+        var pxalpha = 0;
+        var fadetimer = 0;
+        function part7() {
+            mycanvas.fill('#000000');
+
+            mycanvaslogo.draw(mycanvas, 0, clogoy);
+            pointex.draw(mycanvas, 639, 150, pxalpha);
+            fadetimer++;
+            if (fadetimer >= 60 * 5) { pxalpha = 1; fadetimer = 0 }
+            if (pxalpha != 0) pxalpha -= 1 / 32;
+            if (clogoy > 0) { clogoy -= 12 } else {
+
+                if (endpage == 0) {
+                    mycanvastxt[wpage].drawPart(mycanvas, txtposx, txtposy + txth - py, 0, txth - py, 720, py);
+                    mycanvastxt2[wpage].drawPart(mycanvas, txtposx, txtposy + txth - py, 0, py, 720, txth - py);
+                    if (py != txth) { py += 4 }
+                } else {
+                    mycanvastxt[wpage].drawPart(mycanvas, txtposx, txtposy + txth - py, 0, txth - py, 720, py);
+                    mycanvastxt2[wpage].drawPart(mycanvas, txtposx, txtposy + txth - py, 0, py, 720, txth - py);
+
+                    if (py != 0) { py -= 4; } else if (py == 0) { endpage = 0; wpage = (wpage + 1) % mypage.length; pagetimer = 0; py = 0; clik = 0 }
+                }
+
+                var xm = mycanvas.MousePosX;
+                var ym = mycanvas.MousePosY;
+                MyMouseTracker.MouseUpdate();
+
+                if (xm >= 0 && xm <= 720 && ym >= 0 && ym <= 568) { document.body.style.cursor = "pointer"; }
+                else { document.body.style.cursor = "default"; }
+                if (mycanvas.MouseButt == 1) clik = 1;
+                if (clik == 1 && endpage == 0) { endpage = 1; }
+
+                pagetimer++;
+                if (pagetimer == 60 * 8) { endpage = 1; }
+            }
+            requestAnimFrame(part7);
+        }
+
+    </script>
+
+
+    <style type="text/css">
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .background-container {
+            position: relative;
+            width: 100%;
+            height: auto;
+        }
+
+
+        canvas {
+            image-rendering: pixelated;
+            backface-visibility: hidden;
+            transform: translateZ(0);
+            position: absolute;
+            bottom: 264px;
+            left: 240px;
+            width: 406px;
+            height: 284px;
+        }
+
+        #a500 {
+            padding: 0;
+            margin: 0;
+        }
+
+        #wb13 {
+            position: absolute;
+            bottom: 266px;
+            left: 238px;
+            width: 410px;
+        }
+
+        #sh11 {
+            position: absolute;
+            bottom: 100px;
+            left: 820px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-container">
+        <canvas></canvas>
+        <img id="a500" src="a500_c.jpg" />
+
+        <img id="wb13" src="wb13.png" />
+        <img id="sh11" src="sh11_f.png" onclick="init();" />
+    </div>
+    <div id="main"></div>
+
+</body>
+
+</html>
