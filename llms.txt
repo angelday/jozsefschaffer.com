@@ -1,0 +1,38 @@
+# József Schaffer
+
+> Product designer based in Malmö, Sweden. Currently at Inter IKEA; previously an early designer at Mapillary. Also known as Józsi or Yoshi, and angelday on GitHub and in the demoscene.
+
+I’ve been designing and building software professionally for 15+ years. I’m drawn to products where the hard part is technical: 3D, maps, and data-heavy tools. I work close to engineering, prototype in code, and stay with a project until it ships.
+
+Originally from Hungary, now living in southern Sweden. Outside work: Nintendo games, retro platformers, pixel art, and assorted tech nerdery. This is my personal site, with design work, side projects, and writing.
+
+## About and work
+- [About me](https://jozsefschaffer.com/about/): Background, interests, and how I built this website.
+- [Work history](https://jozsefschaffer.com/work/): Professional experience at Inter IKEA and Mapillary.
+- [All projects](https://jozsefschaffer.com/projects/): Side projects, apps, experiments, guides, and posts, newest first.
+
+## Design case studies
+- [IKEA: Navigation should disappear](https://jozsefschaffer.com/planner-navigation/): One menu for a dozen 3D planners.
+- [Mapillary: Send drivers. Get map data](https://jozsefschaffer.com/better-maps/): A tool that sends drivers out to photograph a whole city.
+
+## Projects and guides
+- [You On My Mind (Yomm)](https://jozsefschaffer.com/you-on-my-mind/): A failed 2014 startup, a long pause, and finally shipping a tiny “thinking of you” iPhone app on my own.
+- [Video Downloads from Terminal: ydl](https://jozsefschaffer.com/ydl/): A quick, Mac-friendly command-line video downloader powered by yt-dlp.
+- [Old-school Apps on a Modern Mac](https://jozsefschaffer.com/windows-on-mac/): An easy setup for running more obscure Windows apps on a modern Mac.
+- [C64 Graphics Explorer](https://jozsefschaffer.com/c64-graphics-explorer/): Authentic CRT simulation and pixel inspection tool for enjoying artwork made for the Commodore 64.
+
+## Experiments
+- [Sledge Hammer 11](https://jozsefschaffer.com/sledge-hammer-11/): How one of my favorite Amiga intros got an Amiga of its own.
+- [SID Explorer](https://jozsefschaffer.com/c64-sid-explorer/): What if you could open the old classic SID tunes in a music editor?
+- [Enigma Part 9, Like Never Before](https://jozsefschaffer.com/enigma-part-9/): To me, this 1991 Amiga demo was the Future with a capital F. Now you can fly around in it.
+
+## Writing
+- [Designing Local Infra in Code](https://jozsefschaffer.com/developing-local-infra-the-design-process/) (2026-05-31): This project reminded me that the last 20% of software work is where most of the design happens.
+- [Building a Tiny Infra Dashboard for My Ghost Setup](https://jozsefschaffer.com/building-designing-infra/) (2026-05-30): A small dashboard for taming updates and self-hosted Ghost upkeep.
+- [Adding a CMS to This Website](https://jozsefschaffer.com/adding-a-cms-to-this-website/) (2026-04-06): I moved away from Framer and rebuilt this site with Ghost, Astro, and GitHub Pages.
+- [Rod-Land: Rebuilding the Title Screen for the C64](https://jozsefschaffer.com/rod-land/) (2026-03-16): How I converted the Amiga 500 title screen to the Commodore 64.
+- [Restoring LEGO Castle 375](https://jozsefschaffer.com/restoring-lego-castle-375/) (2025-08-28): Restoring my childhood set decades later and finally making the yellow castle whole.
+
+## Elsewhere
+- [LinkedIn](https://www.linkedin.com/in/jozsefschaffer/): Professional profile.
+- [GitHub](https://github.com/angelday): Code and personal projects.

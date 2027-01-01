@@ -1,0 +1,1 @@
+import{o as e,r,t}from"./frame.BnvDeOif.js";import"./stage.eCFNZTBr.js";import{c as n}from"./solid.BzGK-oBv.js";var i=t(`.look`);e||r(t(`#point`),e=>i.style.setProperty(`--p`,n(e,.28,.45).toFixed(3)),`passing`);

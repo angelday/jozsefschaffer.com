@@ -1,0 +1,1 @@
+import{t}from"./solid.BzGK-oBv.js";import{s as e}from"./frame.BnvDeOif.js";var n=null;try{n=new t}catch(t){console.warn(`No 3D:`,t.message)}n||document.documentElement.classList.add(`flat`);var r=(t,r)=>e(n,t,r);export{r as t};

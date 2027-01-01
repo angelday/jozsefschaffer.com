@@ -1,0 +1,1 @@
+import{n,o as e,r}from"./frame.BnvDeOif.js";import{t}from"./stage.eCFNZTBr.js";import{t as i}from"./scenes.Zh7d5vQ0.js";import{c as a}from"./solid.BzGK-oBv.js";if(!e)for(let e of n(`.rise`)){let n=e.parentElement;r(n,n=>e.style.setProperty(`--away`,(1-a(n,.02,.36)).toFixed(4)),`passing`)}for(let e of n(`canvas[data-scene]`))t(e,i[e.dataset.scene]);
